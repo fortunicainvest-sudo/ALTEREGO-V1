@@ -1,0 +1,38 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Nécessaire pour les appels à l'API du modèle (GeminiModelClient / OkHttp). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application>
+        <!-- L'utilisateur doit activer ce service manuellement dans Paramètres > Accessibilité ;
+             rien ne permet de contourner ça côté code, c'est volontaire côté Android. -->
+        <service
+            android:name=".service.AlterEgoAccessibilityService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="false"
+            android:label="@string/accessibility_service_label">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- Activité de confirmation (ActionGuard) : thème dialogue, pas besoin de la permission
+             "dessiner par-dessus les autres apps" (SYSTEM_ALERT_WINDOW), qui est elle-même
+             soumise à une revue stricte côté Play Store. -->
+        <activity
+            android:name=".security.ConfirmationActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.Dialog.Alert"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask" />
+
+        <!-- Onboarding : saisie de la clé API fournisseur, stockée chiffrée sur l'appareil. -->
+        <activity
+            android:name=".onboarding.ApiKeyActivity"
+            android:exported="false" />
+    </application>
+
+</manifest>

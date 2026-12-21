@@ -1,0 +1,8 @@
+<resources>
+    <string name="accessibility_service_label">ALTEREGO — contrôle d\'appareil</string>
+    <string name="accessibility_service_description">
+        Permet à ALTEREGO de lire l\'écran et d\'agir à votre demande (ouvrir une app, cliquer,
+        saisir du texte) pour exécuter les tâches que vous lui confiez. Chaque action sensible
+        vous est présentée pour confirmation avant d\'être exécutée.
+    </string>
+</resources>
